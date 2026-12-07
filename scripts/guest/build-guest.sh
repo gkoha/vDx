@@ -13,6 +13,11 @@ REMOTE_ROOT_WIN="${REMOTE_ROOT_POSIX//\//\\}"
 
 mkdir -p "$LOG_DIR" "$DRIVER_DIST"
 
+# Sync guest/* submodules (commits + uncommitted working-tree changes) to the compile VM.
+if [[ "${WIN11_SKIP_SYNC:-0}" != "1" ]]; then
+  "$SCRIPT_DIR/sync-guest-src.sh"
+fi
+
 # Sync latest Windows build script to the compile VM.
 ssh -o BatchMode=yes "$SSH_HOST" \
   "New-Item -ItemType Directory -Force -Path '${REMOTE_ROOT_WIN}\\scripts' | Out-Null"
