@@ -1,0 +1,42 @@
+# Local workspace guide (not published)
+AGENTS.md
+
+# Build outputs, sysroot, prefix, VM images, UEFI vars, and TPM state
+vgpu/
+
+# Local SMB mount point for Windows compile VM
+win_src/
+
+# Build, runtime, and validation logs
+output/logs/
+
+# Keep only the verified Phase 3 / Phase 5 showcase screenshots
+output/reports/screenshots/*
+!output/reports/screenshots/phase3-multithreading.png
+!output/reports/screenshots/phase3-nbodygravity.png
+!output/reports/screenshots/phase5-3dmark-ui.png
+!output/reports/screenshots/phase5-duckstation-d3d12.png
+!output/reports/screenshots/phase5-godot44-pbr-d3d12.png
+!output/reports/screenshots/phase5-pcsx2-d3d12.png
+!output/reports/screenshots/phase5-wicked-d3d12.png
+
+# Editor and local AI tooling directories
+.agents/
+.claude/
+.marscode/
+.skills/
+.vscode/
+skills-lock.json
+
+# Certificates, keys, credentials, VM images, and shader caches
+*.pfx
+*.pvk
+*.cer
+*.key
+*credentials*
+*.qcow2
+*.iso
+vkd3d-proton.cache*
+*.swp
+*.tmp
+*.bak

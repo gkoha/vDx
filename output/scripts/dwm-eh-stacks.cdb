@@ -1,0 +1,5 @@
+.sympath srv*C:\symbols*https://msdl.microsoft.com/download/symbols
+.lines -d
+sxe -c ".echo ==== EH ====; k 45; g" eh
+sxd av
+g

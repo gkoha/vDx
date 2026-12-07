@@ -1,0 +1,24 @@
+[submodule "qemu"]
+	path = qemu
+	url = https://github.com/gkoha/qemu.git
+	branch = vdx-dx12
+[submodule "virglrenderer"]
+	path = virglrenderer
+	url = https://github.com/gkoha/virglrenderer.git
+	branch = vdx-dx12
+[submodule "dxvk"]
+	path = dxvk
+	url = https://github.com/gkoha/dxvk.git
+	branch = vdx-dx12
+[submodule "vkd3d-proton"]
+	path = vkd3d-proton
+	url = https://github.com/gkoha/vkd3d-proton.git
+	branch = vdx-dx12
+[submodule "guest/virtio-win-mesa"]
+	path = guest/virtio-win-mesa
+	url = https://github.com/gkoha/virtio-win-mesa.git
+	branch = vdx-dx12
+[submodule "guest/kvm-guest-drivers-windows"]
+	path = guest/kvm-guest-drivers-windows
+	url = https://github.com/gkoha/kvm-guest-drivers-windows.git
+	branch = vdx-dx12
