@@ -21,10 +21,26 @@ run_logged() {
   "$@" 2>&1 | tee -a "$LOG"
 }
 
+reset_if_stale_source_dir() {
+  local build_dir="$1"
+  local expected_src="$2"
+  local info_json="$build_dir/meson-info/meson-info.json"
+  if [[ -f "$info_json" ]]; then
+    local recorded_src
+    recorded_src="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("directories",{}).get("source",""))' "$info_json" 2>/dev/null || true)"
+    if [[ -n "$recorded_src" && "$recorded_src" != "$expected_src" ]]; then
+      printf 'Build dir %s points to stale source (%s != %s); recreating...\n' \
+        "$build_dir" "$recorded_src" "$expected_src" | tee -a "$LOG"
+      rm -rf "$build_dir"
+    fi
+  fi
+}
+
 setup_meson() {
   local build_dir="$1"
   local source_dir="$2"
   shift 2
+  reset_if_stale_source_dir "$build_dir" "$source_dir"
   if [[ -f "$build_dir/meson-private/coredata.dat" ]]; then
     run_logged meson setup --reconfigure "$build_dir" "$source_dir" "$@"
   else
@@ -110,6 +126,7 @@ for header in "${QEMU_MASKED_HEADERS[@]}"; do
 done
 
 QEMU_PYTHONPATH="$BUILD/qemu/pyvenv/lib/python3.12/site-packages:$VDX_SYSROOT/usr/lib/python3/dist-packages"
+reset_if_stale_source_dir "$BUILD/qemu" "$VDX_HOST_SRC/qemu"
 if test ! -f "$BUILD/qemu/meson-private/coredata.dat"; then
   mkdir -p "$BUILD/qemu"
   # QEMU's configure script uses the current directory as the Meson build
