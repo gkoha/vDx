@@ -19,6 +19,7 @@ output/reports/screenshots/*
 !output/reports/screenshots/phase5-godot44-pbr-d3d12.png
 !output/reports/screenshots/phase5-pcsx2-d3d12.png
 !output/reports/screenshots/phase5-wicked-d3d12.png
+!output/reports/screenshots/win11-nvidia-modifier-fix-20261112.png
 
 # Editor and local AI tooling directories
 .agents/

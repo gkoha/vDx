@@ -68,7 +68,7 @@ output/scripts/build-linux-host.sh
 
 Windows 活跃源码工作副本位于 `win_src/src/`（Win11 中为 `%USERPROFILE%\Desktop\code\src`）。Mesa 的 UMD 必须先构建，再通过 `MESA_PREFIX` 提供给 KMD 项目打包。
 
-源码说明：[`kvm-guest-drivers-windows/viogpu/viogpu3d/BUILDING.md`](../../win_src/src/kvm-guest-drivers-windows/viogpu/viogpu3d/BUILDING.md)
+源码说明：[`kvm-guest-drivers-windows/viogpu/viogpu3d/BUILDING.md`](../../guest/kvm-guest-drivers-windows/viogpu/viogpu3d/BUILDING.md)
 
 当前工作流：
 

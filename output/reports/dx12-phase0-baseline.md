@@ -30,7 +30,7 @@
 
 ### 2.1 Triton 客体着色器单元测试基线（编译 VM `win11-vdx-compile`，实测）
 脚本：[run-triton-unit-tests.ps1](../scripts/run-triton-unit-tests.ps1)  
-原始日志：[triton-unit-tests-baseline.log](../logs/validation/triton-unit-tests-baseline.log)
+原始日志：`output/logs/validation/triton-unit-tests-baseline.log`
 
 | 测试项 | 依赖环境 | 结果 | 结论 |
 | --- | --- | --- | --- |
@@ -40,7 +40,7 @@
 ### 2.2 Tier 0 冒烟程序 `d3d12-smoke.exe`（编译 VM 编译，实测）
 - 源码：[d3d12-smoke.cpp](../scripts/d3d12-smoke.cpp)（覆盖：`EnumDisplayDevices`、`DXGI` 适配器枚举、VirtIO `1af4:1050` `D3D12CreateDevice`、`CheckFeatureSupport` 输出、`ID3D12Fence` + `SetEventOnCompletion`、`UPLOAD -> DEFAULT -> READBACK` 字节校验、`B8G8R8A8_UNORM` RTV Clear 回读、`cs_5_0` Compute UAV 回读，以及 `--present` 模式下的 `FLIP_DISCARD` 三角形绘制 + `ResizeBuffers`）。
 - 编译脚本：[build-d3d12-smoke.ps1](../scripts/build-d3d12-smoke.ps1)
-- 编译日志：[d3d12-smoke-build.log](../logs/build/d3d12-smoke-build.log)
+- 编译日志：`output/logs/build/d3d12-smoke-build.log`
 - 同步产物：`vgpu/build/guest/d3d12-smoke/d3d12-smoke.exe`（158 KiB，SHA256 `3FD1B7C3E1784EF3B9BF02B466E7362C252253CE7F6FC83BFA59014EE4D38CD5`）。
 
 ### 2.3 Session 1 交互测试与联合观测脚手架（测试 VM `win11-vdx`，实测）

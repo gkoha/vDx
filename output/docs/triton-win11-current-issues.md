@@ -12,7 +12,7 @@
 
 客体 UMD 创建 DWM 的主表面（primary）和共享纹理时，会带上 `LINEAR_EXPORT` 标志，要求宿主 DXVK 用 `DRM_FORMAT_MOD_LINEAR` 导出 dmabuf，因为 QEMU 的 scanout 导入路径不传 modifier。
 
-NVIDIA 驱动对 `B8G8R8A8_UNORM` 报告的线性 modifier 不带 `COLOR_ATTACHMENT` 能力（`tilingFeatures=0x1dc03`，分块 modifier 为 `0x1dd83`），所以带渲染目标用途的线性导出没有任何可用 modifier。Intel 核显的线性 modifier 支持渲染目标，没有这个问题。探测结果在 [`vk-dmabuf-modifier-probe-nvidia.log`](../logs/vk-dmabuf-modifier-probe-nvidia.log)。
+NVIDIA 驱动对 `B8G8R8A8_UNORM` 报告的线性 modifier 不带 `COLOR_ATTACHMENT` 能力（`tilingFeatures=0x1dc03`，分块 modifier 为 `0x1dd83`），所以带渲染目标用途的线性导出没有任何可用 modifier。Intel 核显的线性 modifier 支持渲染目标，没有这个问题。探测结果在 `output/logs/vk-dmabuf-modifier-probe-nvidia.log`。
 
 失败链路：
 
@@ -31,7 +31,7 @@ NVIDIA 驱动对 `B8G8R8A8_UNORM` 报告的线性 modifier 不带 `COLOR_ATTACHM
 
 `0002` 改了 render server 和 proxy 之间的回复结构，`libvirglrenderer.so` 和 `virgl_render_server` 必须来自同一次构建。重编命令不变：`output/scripts/build-linux-host.sh`。
 
-修复后的宿主日志显示主表面以分块 modifier 导出：`shared: exported blob_id=… 1024x768 fmt=87 mod=0x0300000000606014`，QEMU 收到 `SET_SCANOUT_BLOB … w 1024, h 768`。NVIDIA EGL 可以导入这个 modifier，见 [`egl-dmabuf-modifier-probe.log`](../logs/egl-dmabuf-modifier-probe.log)。
+修复后的宿主日志显示主表面以分块 modifier 导出：`shared: exported blob_id=… 1024x768 fmt=87 mod=0x0300000000606014`，QEMU 收到 `SET_SCANOUT_BLOB … w 1024, h 768`。NVIDIA EGL 可以导入这个 modifier，见 `output/logs/egl-dmabuf-modifier-probe.log`。
 
 ## 已验证：D3D11 smoke 测试
 
