@@ -4,9 +4,6 @@ AGENTS.md
 # Build outputs, sysroot, prefix, VM images, UEFI vars, and TPM state
 vgpu/
 
-# Local SMB mount point for Windows compile VM
-win_src/
-
 # Local runtime, build, and validation outputs/logs (not tracked)
 output/
 
