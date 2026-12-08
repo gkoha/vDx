@@ -7,6 +7,9 @@ vgpu/
 # Local runtime, build, and validation outputs/logs (not tracked)
 output/
 
+# Local patch backups (not published)
+patches/
+
 # Editor and local AI tooling directories
 .agents/
 .claude/
