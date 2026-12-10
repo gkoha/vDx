@@ -34,19 +34,7 @@ vDx/
 
 ## 架构概览
 
-```mermaid
-flowchart LR
-  App["Windows 11 客体应用 (D3D11 / D3D12 / D3D11On12)"] --> Runtime["Windows D3D11 / D3D12 Runtime"]
-  Runtime --> UMD["neptune_umd.dll (Triton UMD)"]
-  UMD --> KMD["viogpu3d.sys (WDDM KMD)"]
-  KMD -->|"VirtIO-GPU Neptune Ring + Blob"| QEMU["QEMU virtio-ramfb-gl"]
-  QEMU --> Virgl["virglrenderer (Neptune + render_server)"]
-  Virgl --> DXVK["libdxvk_d3d11.so / libdxvk_dxgi.so"]
-  Virgl --> VKD3D["libvkd3d-proton-d3d12.so"]
-  DXVK --> Vulkan["Host Vulkan GPU (NVIDIA / DRM Modifier DMA-BUF)"]
-  VKD3D --> Vulkan
-  Vulkan -->|"EGL/GL Scanout"| Display["VNC (127.0.0.1:5901) / GTK"]
-```
+![vDx VirtIO-GPU Direct3D Virtualization Architecture](docs/images/vdx-architecture.svg)
 
 ## 组件与改动清单
 
