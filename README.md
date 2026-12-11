@@ -87,17 +87,22 @@ vDx/
   - **Godot Engine 4.4.1 Forward+ PBR**（`--rendering-driver d3d12`）：3/3 周期通过，另完成 15 分钟（910 秒、3120+ 帧）连续烤机，宿主显存稳定在 `922 MiB`，退出后回收至 `792 MiB`，`CrashEvents=0`。
   - **DuckStation 0.1-12870**（`Renderer = D3D12`）：3/3 周期通过。
   - **PCSX2 v2.8.2**（`Renderer = 15`，内置 Agility SDK）：3/3 周期通过。
-  - **3DMark Demo CLI**（`adapter_info.exe` / `dxinfo.exe`）：正确识别 `Red Hat VirtIO GPU 3D controller`、SM `6.6` 与 `localVideoMemoryBudget`。
+  - **3DMark Demo（DirectX 12 基准测试）**：
+    - `Time Spy` 完整跑通（总分 `2,663` / 显卡分数 `2,595` / CPU 分数 `3,134`）；
+    - `Night Raid` 完整跑通（总分 `5,445` / 显卡分数 `4,961` / CPU 分数 `12,199`）；
+    - `adapter_info.exe` / `dxinfo.exe` 正确识别 `Red Hat VirtIO GPU 3D controller`、SM `6.6` 与 `localVideoMemoryBudget`。
 
 ### 实测截图
 
-| Godot 4.4.1 Forward+ PBR (D3D12) | DuckStation (D3D12) |
-|---|---|
-| ![Godot 4.4 PBR D3D12](docs/images/phase5-godot44-pbr-d3d12.png) | ![DuckStation D3D12](docs/images/phase5-duckstation-d3d12.png) |
+> 各截图左上角的无黑底粗体描边性能 HUD 均由客体侧 **RTSS 7.3.7**（经典 Modern 风格无底框渲染、`D3D12` API、实时 FPS / Frametime 及粉红实时帧时间波形）与 **Intel PresentMon 2.6.1**（ETW 帧级 `GPU Busy %` 遥测）叠加生成，配合客体 WDDM GPU 提交显存（`MEM`）、`CPU %` 与 `RAM MB` 实时显示，未修改任何第三方测试程序源码。
 
-| PCSX2 v2.8.2 (D3D12) | D3D12Multithreading (SquidRoom) | D3D12nBodyGravity (10,000 粒子) |
+| Godot 4.4.1 Forward+ PBR (D3D12) | 3DMark Time Spy (D3D12) |
+|---|---|
+| ![Godot 4.4 PBR D3D12](docs/images/phase5-godot44-pbr-d3d12.png) | ![3DMark Time Spy D3D12](docs/images/phase5-3dmark-timespy-d3d12.png) |
+
+| 3DMark Night Raid (D3D12) | D3D12Multithreading (SquidRoom) | D3D12nBodyGravity (10,000 粒子) |
 |---|---|---|
-| ![PCSX2 D3D12](docs/images/phase5-pcsx2-d3d12.png) | ![SquidRoom](docs/images/phase3-multithreading.png) | ![N-Body Gravity](docs/images/phase3-nbodygravity.png) |
+| ![3DMark Night Raid D3D12](docs/images/phase5-3dmark-nightraid-d3d12.png) | ![SquidRoom](docs/images/phase3-multithreading.png) | ![N-Body Gravity](docs/images/phase3-nbodygravity.png) |
 
 完整数据与各阶段验证报告见 `docs/reports/`：
 - [D3D11 验证报告](docs/reports/d3d11-validation-20261113-104931.md)
